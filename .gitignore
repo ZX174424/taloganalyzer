@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temp / test artifacts
+*.tmp
+clean_log.txt
+events.txt
+count_out.txt
+extract_test.py
+count_test.py
+report.json
+sip_flow.html
+fail_sip_flow.html
+5gcall_clean.txt
+nas_rrc_events.txt
+
+# Log files (don't commit real logs)
+*.hdf
+*.dlf
+*.isf

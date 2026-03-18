@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALogAnalyzer — Wireless Protocol Log Analysis</title>
+    <meta name="description" content="Analyze UE wireless protocol logs, visualize SIP call flows, and diagnose 5G NR/LTE issues.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">📡</span>
+            <h1>TALogAnalyzer</h1>
+        </div>
+        <p class="subtitle">Wireless Protocol Log Analysis &amp; Visualization</p>
+    </header>
+
+    <main>
+        <!-- Upload Panel -->
+        <section class="card upload-card" id="upload-section">
+            <h2>Upload Log File</h2>
+            <div class="upload-zone" id="drop-zone">
+                <div class="upload-icon">📁</div>
+                <p class="upload-text">Drag &amp; drop your log file here</p>
+                <p class="upload-hint">Supports .txt (QCAT export), .hdf, .dlf</p>
+                <input type="file" id="file-input" accept=".txt,.hdf,.dlf,.log,.isf" hidden>
+                <button class="btn btn-outline" id="browse-btn">Browse Files</button>
+            </div>
+            <div class="file-info" id="file-info" style="display:none;">
+                <span class="file-name" id="file-name-display"></span>
+                <button class="btn-icon" id="clear-file" title="Remove file">✕</button>
+            </div>
+
+            <!-- Config Row -->
+            <div class="config-row">
+                <div class="config-group">
+                    <label for="rat-select">Analysis Mode</label>
+                    <select id="rat-select">
+                        <option value="ims" selected>IMS / SIP Flow</option>
+                        <option value="nas">NAS / RRC Signaling</option>
+                        <option value="lte">LTE RRC</option>
+                    </select>
+                </div>
+                <div class="config-group">
+                    <label for="carrier-select">Carrier</label>
+                    <select id="carrier-select">
+                        <option value="" selected>Auto-detect</option>
+                        <option value="att">AT&amp;T</option>
+                        <option value="tmobile">T-Mobile</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="analyze-btn" disabled>
+                <span class="btn-text">Analyze</span>
+                <span class="btn-spinner" style="display:none;"></span>
+            </button>
+        </section>
+
+        <!-- Results Panel -->
+        <section class="card results-card" id="results-section" style="display:none;">
+            <div class="results-header">
+                <h2>Analysis Results</h2>
+                <span class="badge" id="event-count-badge"></span>
+            </div>
+
+            <!-- Findings List -->
+            <div class="findings-list" id="findings-list"></div>
+
+            <!-- Mermaid Diagram -->
+            <div class="diagram-panel" id="diagram-panel" style="display:none;">
+                <h3>📊 Call Flow Sequence</h3>
+                <div class="diagram-container" id="diagram-container"></div>
+            </div>
+
+            <!-- NAS Timeline -->
+            <div class="nas-timeline" id="nas-timeline" style="display:none;">
+                <h3>📋 NAS / RRC Signaling Timeline</h3>
+                <div class="timeline-container" id="timeline-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>TALogAnalyzer &copy; 2025 &mdash; 3GPP Protocol Compliance Tool</p>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>

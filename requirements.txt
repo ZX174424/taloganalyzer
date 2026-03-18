@@ -1,0 +1,72 @@
+# ============================================================
+# TALogAnalyzer - Python Dependencies
+# ============================================================
+
+# --- CLI & Argument Parsing ---
+click                   # CLI framework for commands, arguments, options
+rich                   # Beautiful terminal output, color highlighting, tables, progress bars
+prompt_toolkit         # Interactive CLI mode with autocomplete
+
+# --- Log File Parsing ---
+pyshark                   # .pcap / .pcapng packet capture parsing (Wireshark-based)
+construct             # Binary file format parsing (useful for proprietary log formats)
+chardet                 # Auto-detect text encoding for plain text logs
+tqdm                   # Progress bars for batch log processing
+
+# --- Data Processing & Analysis ---
+pandas                  # Tabular data manipulation for log events and results
+numpy                  # Numerical operations, signal/threshold calculations
+scipy                  # Statistical analysis (e.g., RSRP/RSRQ distributions)
+regex               # Advanced regex for log pattern matching
+
+# --- Protocol & Telecom Specific ---
+pycrate                 # 3GPP ASN.1 / NAS / RRC message decoder
+pynput                  # Input handling for interactive mode
+
+# --- Database (3GPP Spec Reference Store) ---
+sqlalchemy             # ORM for local spec requirement database
+alembic                # Database schema migrations
+
+
+# --- PDF Report Generation ---
+reportlab               # Generate PDF reports with tables, color highlights, layout
+PyMuPDF                # Read/annotate existing PDFs (fitz); highlight log excerpts in PDF output
+
+# --- DOCX Report Generation ---
+python-docx             # Generate formatted Word documents for TA report submissions
+
+# --- HTML Report Generation ---
+jinja2                  # HTML report templating
+weasyprint               # Convert HTML reports to PDF as an alternative renderer
+
+# --- JSON / Data Serialization ---
+pydantic                # Data validation and structured models for log events, findings
+orjson                 # Fast JSON serialization for report output and configs
+
+# --- Configuration Management ---
+pyyaml                  # YAML config files for carrier profiles (AT&T, T-Mobile)
+python-dotenv           # Load environment variables (e.g., API keys for future LLM integration)
+toml                   # TOML support for project config files
+
+# --- Diff & Comparison (Delta Feature) ---
+deepdiff                # Deep diff between two parsed log datasets (firmware comparison)
+
+
+# --- Datetime & Timestamp Handling ---
+python-dateutil         # Flexible timestamp parsing from various log formats
+pytz                   # Timezone handling for log timestamps
+
+# --- Logging & Debugging ---
+loguru                  # Structured application logging with levels and file rotation
+icecream                # Lightweight debug printing during development
+
+# --- Testing ---
+pytest                  # Unit testing framework
+pytest-cov              # Code coverage reporting
+pytest-mock            # Mocking for unit tests
+faker                 # Generate synthetic log data for tests
+
+# --- Packaging & Distribution ---
+setuptools             # Package setup tools
+wheel                  # Wheel packaging support
+pyinstaller             # Package the CLI as a standalone executable (optional)
